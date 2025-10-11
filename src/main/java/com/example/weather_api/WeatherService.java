@@ -12,12 +12,12 @@ public class WeatherService {
 
     public String getWeather(String city)
     {
+        System.out.println(city);
         String url = BASE_URL + "?key=" + API_KEY + "&q=" + city + "&aqi=no";
         RestTemplate restTemplate = new RestTemplate();
         ResponseEntity<String> response = restTemplate.getForEntity(url, String.class);
         System.out.println(response.getBody());
         return response.getBody();  // Return the weather data as a JSON string
-
     }
 
 

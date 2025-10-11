@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.json.JSONObject;
 
 import java.time.LocalDateTime;
@@ -18,12 +19,14 @@ public class HomeController {
 
 
     @GetMapping("/")
-    public String home(Model model) {
+    public String home(
+        @RequestParam(name="city", required=false, defaultValue="Pune") String city,
+        Model model) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         model.addAttribute("currentTime", now.format(formatter));
 
-        String city = "Pune"; // You can change this to any city you want
+        // You can change this to any city you want
         String rawWeather = weatherService.getWeather(city);
         String DisplayWeather = "Weather Info Not Available"; // Process the rawWeather as needed
 

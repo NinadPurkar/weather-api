@@ -5,6 +5,10 @@
 </head>
 <body>
     <h1>Welcome to Weather & Time App!</h1>
+    <form method="get" th:action="@{/}">
+        <label for="city">Enter City Name:</label>
+        <input type="text" id="city" name="city" th:value="${city}" required>
+        <button type="submit">Get Weather</button>
     <p>Current Time: <span th:text="${currentTime}"></span></p>
     <p>Weather: <span th:text="${weather}"></span></p>
 </body>
